@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vídeos — A Stone in Your Shoe</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Principal e CSS das Páginas -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+    <!-- Navbar Base -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.jpg" alt="Logótipo A Stone in Your Shoe" class="logo-img">
+            <div class="glitch-navbar" id="glitchNavbar" 
+                 data-text="A Stone in Your Shoe" 
+                 data-color="#f5f5f5" 
+                 data-font="'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif" 
+                 data-weight="400">
+            </div>
+        </a>
+        <div class="navbar-marquee">
+            <span class="marquee-text" id="marqueeText">Novo Álbum em Breve</span>
+        </div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Menu Lateral Base -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <aside class="side-menu" id="side-menu">
+        <div class="side-menu-header">
+            <div class="logo-text">A Stone in Your Shoe</div>
+            <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="biografia.html">Biografia</a></li>
+            <li><a href="musica.html">Música</a></li>
+            <li><a href="galeria.html">Galeria de Fotos</a></li>
+            <li><a href="videos.html">Vídeos</a></li>
+            <li><a href="rider.html">Rider Técnico</a></li>
+            <li><a href="contactos.html">Contacto & Booking</a></li>
+        </ul>
+        <div class="side-menu-footer">
+            <p>booking@astoneinyourshoe.com</p>
+            <div class="side-socials">
+                <a href="#"><i class="fab fa-spotify"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Conteúdo da Página de Vídeos -->
+    <main class="page-content">
+        
+        <header class="page-header">
+            <div class="container">
+                <h1>A STONE IN YOUR SHOE</h1>
+                <p class="header-subtitle">Vídeos Oficiais</p>
+                <a href="https://www.youtube.com/@astoneinyourshoe" target="_blank" rel="noopener" class="btn-youtube">
+                    <i class="fab fa-youtube"></i> Subscrever o Canal
+                </a>
+                <p class="header-text">Explora os nossos videoclipes, sessões ao vivo, bastidores e muito mais. Todos os vídeos estão disponíveis no nosso canal oficial do YouTube.</p>
+            </div>
+        </header>
+
+        <!-- Secção: VIDEOCLIPS -->
+        <section class="video-section">
+            <div class="section-header">
+                <h2>Videoclips</h2>
+                <p>Os nossos lançamentos visuais mais recentes.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="videoclips-track"></div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Secção: ÁLBUNS -->
+        <section class="video-section">
+            <div class="section-header">
+                <h2>Álbuns</h2>
+                <p>Ouve os nossos álbuns completos.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="albums-track"></div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Secção: BEHIND THE SCENES -->
+        <section class="video-section">
+            <div class="section-header">
+                <h2>Behind the Scenes</h2>
+                <p>Os bastidores da criação e gravação.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="bastidores-track"></div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Secção: LIVE -->
+        <section class="video-section">
+            <div class="section-header">
+                <h2>Live</h2>
+                <p>Performances ao vivo em palco.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="live-track"></div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Secção: BAND STUFF -->
+        <section class="video-section">
+            <div class="section-header">
+                <h2>Band Stuff</h2>
+                <p>Momentos descontraídos e conteúdo extra.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="bandstuff-track"></div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Modal para o Vídeo -->
+        <div class="video-modal" id="videoModal">
+            <div class="modal-content">
+                <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+                <div class="iframe-container" id="iframeContainer"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Base -->
+    <footer id="contactos">
+        <div class="footer-content">
+            <div class="footer-logo">A STONE IN YOUR SHOE</div>
+            <div class="footer-links">
+                <a href="contactos.html">Booking</a>
+                <a href="contactos.html">Imprensa</a>
+                <a href="#">Merch</a>
+            </div>
+            <p class="footer-copy">&copy; 2024 A Stone in Your Shoe. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bandstuff: [
             { id: "mSgAaQM5d1I", title: "A STONE IN YOUR SHOE - STORYES" },
             { id: "VXYb0XSGOnQ", title: "RECONQUISTA TV" },
-            { id: "HG0tlyQvvTc", title: "ROCK REMEMBER - BÁRBARAS & CARTEIRO" },
+            { id: "HG0tlyQvvTc", title: "ROCK REMEMBER - BARBAS & CARTEIRO" },
             { id: "oO9ny4OJ0yY", title: "PENDULUM feat O HOMEM DA CARABINA" }
         ]
     };

@@ -288,4 +288,62 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+        // --- LÓGICA DA GALERIA (LIGHTBOX) ---
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    
+    let currentImageIndex = 0;
+    const imageSources = Array.from(galleryItems).map(img => img.src);
+
+    if (galleryItems.length > 0 && lightbox) {
+        // Abrir Lightbox
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                lightboxImg.src = imageSources[currentImageIndex];
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Bloquear scroll do fundo
+            });
+        });
+
+        // Fechar Lightbox
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        
+        // Fechar ao clicar fora da imagem
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Navegação Próxima/Anterior
+        const showNextImage = () => {
+            currentImageIndex = (currentImageIndex + 1) % imageSources.length;
+            lightboxImg.src = imageSources[currentImageIndex];
+        };
+
+        const showPrevImage = () => {
+            currentImageIndex = (currentImageIndex - 1 + imageSources.length) % imageSources.length;
+            lightboxImg.src = imageSources[currentImageIndex];
+        };
+
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxPrev.addEventListener('click', showPrevImage);
+
+        // Navegação por teclado (Setas esquerda/direita e ESC)
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') showNextImage();
+            if (e.key === 'ArrowLeft') showPrevImage();
+            if (e.key === 'Escape') closeLightbox();
+        });
+    }
+
 });

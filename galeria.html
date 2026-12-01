@@ -60,21 +60,53 @@
         </div>
     </aside>
 
-        <!-- CONTEÚDO DA PÁGINA -->
+    <!-- CONTEÚDO DA PÁGINA -->
     <main class="page-content">
         <header class="page-header">
             <div class="container">
                 <h1>Galeria</h1>
                 <p class="header-subtitle">Momentos</p>
-                <p class="header-text">Conteúdo da página de Galeria será adicionado aqui.</p>
+                <p class="header-text">Os melhores momentos em palco, nos bastidores e na estrada.</p>
             </div>
         </header>
         
+        <!-- Grelha de Fotos (Masonry) -->
         <section class="content-section">
-            <div class="container">
-                <p style="color: var(--text-gray); text-align: center;">Em construção...</p>
+            <div class="gallery-grid" id="galleryGrid">
+                <img src="img/galeria/foto1.jpg" alt="Concerto 1" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto2.jpg" alt="Concerto 2" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto3.jpg" alt="Concerto 3" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto4.jpg" alt="Concerto 4" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto5.jpg" alt="Concerto 5" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto6.jpg" alt="Concerto 6" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto7.jpg" alt="Concerto 7" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto8.jpg" alt="Concerto 8" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto9.jpg" alt="Concerto 9" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto10.jpg" alt="Concerto 10" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto11.jpg" alt="Concerto 11" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto12.jpg" alt="Concerto 12" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto13.jpg" alt="Concerto 13" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto14.jpg" alt="Concerto 14" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto15.jpg" alt="Concerto 15" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto16.jpg" alt="Concerto 16" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto17.jpg" alt="Concerto 17" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto18.jpg" alt="Concerto 18" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto19.jpg" alt="Concerto 19" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto20.jpg" alt="Concerto 20" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto21.jpg" alt="Concerto 21" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto22.jpg" alt="Concerto 22" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto23.jpg" alt="Concerto 23" class="gallery-item" loading="lazy">
+                <img src="img/galeria/foto24.jpg" alt="Concerto 24" class="gallery-item" loading="lazy">
             </div>
         </section>
+
+        <!-- Lightbox (Modal para ver a foto em grande) -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+            <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+            <img src="" alt="Foto Ampliada" class="lightbox-img" id="lightboxImg">
+            <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
     </main>
 
     <footer id="contactos">

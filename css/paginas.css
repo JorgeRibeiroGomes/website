@@ -153,3 +153,206 @@
         padding: 60px 20px;
     }
 }
+
+/* =========================================
+   PÁGINA DE GALERIA (Masonry Grid)
+   ========================================= */
+.gallery-grid {
+    column-count: 3; /* Número de colunas em ecrãs grandes */
+    column-gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.gallery-item {
+    width: 100%;
+    display: block;
+    margin-bottom: 20px; /* Espaço entre as fotos na mesma coluna */
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: grayscale(100%); /* Fica a preto e branco por defeito */
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    filter: grayscale(0%); /* Ganha cor ao passar o rato */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* Responsividade da Grelha */
+@media (max-width: 1024px) {
+    .gallery-grid { column-count: 2; }
+}
+
+@media (max-width: 768px) {
+    .gallery-grid { column-count: 1; }
+}
+
+/* =========================================
+   LIGHTBOX (Ver foto em grande)
+   ========================================= */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(230, 57, 70, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.lightbox-close:hover { color: var(--accent); }
+
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.lightbox-prev { left: 30px; }
+.lightbox-next { right: 30px; }
+
+.lightbox-prev:hover, .lightbox-next:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Esconder setas da lightbox em ecrãs muito pequenos (opcional) */
+@media (max-width: 768px) {
+    .lightbox-prev, .lightbox-next { display: none; }
+    .lightbox-close { top: 15px; right: 20px; font-size: 2rem; }
+}
+
+/* =========================================
+   PÁGINA DE MÚSICA (DISCOGRAFIA)
+   ========================================= */
+.discography-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    align-items: start; /* Alinha os itens ao topo */
+}
+
+.album-release {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-release:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.album-title {
+    font-family: var(--font-rock);
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    color: var(--text-white);
+}
+
+.album-year {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.bandcamp-player {
+    width: 100%;
+    /* Fundo branco temporário para combinar com o iframe do Bandcamp atual */
+    background-color: #ffffff; 
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Para garantir que o iframe não rebenta com o contentor */
+.bandcamp-player iframe {
+    display: block;
+    width: 100%;
+}
+
+/* Responsividade para a grelha de música */
+@media (max-width: 768px) {
+    .discography-grid {
+        grid-template-columns: 1fr; /* 1 coluna no telemóvel */
+        gap: 30px;
+    }
+    
+    .album-release {
+        padding: 15px;
+    }
+    
+    .album-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Estilo para as Capas dos Álbuns */
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Força a imagem a ser quadrada */
+    object-fit: cover; /* Garante que a imagem preenche o quadrado sem distorcer */
+    border-radius: 4px;
+    margin-bottom: 20px;
+    filter: grayscale(100%); /* Fica a preto e branco por defeito */
+    transition: filter 0.4s ease, transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Efeito ao passar o rato no cartão */
+.album-release:hover .album-cover {
+    filter: grayscale(0%); /* Ganha cor */
+    transform: scale(1.02); /* Leve zoom */
+}

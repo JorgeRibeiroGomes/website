@@ -267,92 +267,139 @@
 }
 
 /* =========================================
-   PÁGINA DE MÚSICA (DISCOGRAFIA)
+   PÁGINA DE MÚSICA (LAYOUT EM LINHAS)
    ========================================= */
-.discography-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 40px;
-    max-width: 1200px;
+.discography-list {
+    max-width: 1400px;
     margin: 0 auto;
     padding: 0 20px;
-    align-items: start; /* Alinha os itens ao topo */
+    display: flex;
+    flex-direction: column;
+    gap: 80px; /* Espaço entre cada álbum */
 }
 
-.album-release {
+.album-row {
+    display: grid;
+    grid-template-columns: 350px 1fr 400px; /* Capa | Texto | Player */
+    gap: 40px;
+    align-items: center; /* Centra verticalmente */
     background-color: var(--bg-card);
-    padding: 25px;
+    padding: 40px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.album-release:hover {
+.album-row:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Coluna 1: Capa */
+.album-cover-container {
+    width: 100%;
+}
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.album-row:hover .album-cover {
+    filter: grayscale(0%);
+}
+
+/* Coluna 2: Texto */
+.album-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.album-tag {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
 }
 
 .album-title {
     font-family: var(--font-rock);
-    font-size: 2.2rem;
+    font-size: 3rem;
     letter-spacing: 2px;
-    margin-bottom: 5px;
-    color: var(--text-white);
+    margin-bottom: 20px;
+    line-height: 1.1;
 }
 
-.album-year {
-    color: var(--accent);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-    text-transform: uppercase;
+.album-description {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Coluna 3: Player */
+.album-player-container {
+    width: 100%;
 }
 
 .bandcamp-player {
-    width: 100%;
-    /* Fundo branco temporário para combinar com o iframe do Bandcamp atual */
-    background-color: #ffffff; 
+    background-color: #ffffff;
     border-radius: 4px;
     overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-/* Para garantir que o iframe não rebenta com o contentor */
 .bandcamp-player iframe {
     display: block;
     width: 100%;
 }
 
-/* Responsividade para a grelha de música */
+/* =========================================
+   RESPONSIVIDADE (LAYOUT EM LINHAS)
+   ========================================= */
+@media (max-width: 1200px) {
+    /* Em tablets, a capa fica em cima e o texto/player em baixo */
+    .album-row {
+        grid-template-columns: 300px 1fr;
+        grid-template-rows: auto auto;
+    }
+    .album-player-container {
+        grid-column: 1 / -1; /* O player ocupa a largura toda por baixo */
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
 @media (max-width: 768px) {
-    .discography-grid {
-        grid-template-columns: 1fr; /* 1 coluna no telemóvel */
+    /* Em telemóveis, tudo fica numa coluna */
+    .album-row {
+        grid-template-columns: 1fr;
+        padding: 25px;
         gap: 30px;
+        text-align: center;
     }
     
-    .album-release {
-        padding: 15px;
+    .album-cover-container {
+        max-width: 300px;
+        margin: 0 auto;
     }
-    
+
     .album-title {
-        font-size: 1.8rem;
+        font-size: 2.5rem;
     }
-}
 
-/* Estilo para as Capas dos Álbuns */
-.album-cover {
-    width: 100%;
-    aspect-ratio: 1 / 1; /* Força a imagem a ser quadrada */
-    object-fit: cover; /* Garante que a imagem preenche o quadrado sem distorcer */
-    border-radius: 4px;
-    margin-bottom: 20px;
-    filter: grayscale(100%); /* Fica a preto e branco por defeito */
-    transition: filter 0.4s ease, transform 0.4s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-
-/* Efeito ao passar o rato no cartão */
-.album-release:hover .album-cover {
-    filter: grayscale(0%); /* Ganha cor */
-    transform: scale(1.02); /* Leve zoom */
+    .album-player-container {
+        width: 100%;
+    }
+    
+    .discography-list {
+        gap: 40px;
+    }
 }

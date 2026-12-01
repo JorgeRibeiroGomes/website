@@ -127,3 +127,29 @@
     .carousel-btn { display: none; }
     .close-modal { top: -30px; font-size: 1.5rem; }
 }
+
+/* =========================================
+   ESTILOS GERAIS PARA PÁGINAS INTERNAS
+   ========================================= */
+.content-section {
+    padding: 80px 50px;
+    min-height: 50vh; /* Para o footer não subir demasiado */
+}
+
+.content-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Ajuste para o container do header não ficar muito largo */
+.page-header .container {
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+
+/* Responsividade para as páginas internas */
+@media (max-width: 768px) {
+    .content-section {
+        padding: 60px 20px;
+    }
+}

@@ -403,3 +403,92 @@
         gap: 40px;
     }
 }
+
+/* =========================================
+   PÁGINA DO RIDER TÉCNICO
+   ========================================= */
+.rider-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.rider-block {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rider-block h2 {
+    font-family: var(--font-rock);
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.rider-block p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.rider-list {
+    list-style: none;
+    padding: 0;
+}
+
+.rider-list li {
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.rider-list li::before {
+    content: "•";
+    color: var(--accent);
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.rider-list a {
+    color: var(--text-white);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    transition: color 0.3s;
+}
+.rider-list a:hover {
+    color: var(--accent);
+}
+
+/* Placeholder para a imagem do Stage Plot */
+.rider-image-placeholder {
+    width: 100%;
+    min-height: 300px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+/* Responsividade do Rider */
+@media (max-width: 768px) {
+    .rider-block { padding: 25px; }
+    .rider-block h2 { font-size: 2rem; }
+}

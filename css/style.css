@@ -483,3 +483,156 @@ footer {
     
     .footer-links { flex-direction: column; gap: 15px; }
 }
+
+/* --- REDES SOCIAIS NA SECÇÃO DE CONTACTOS --- */
+.contact-socials {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.contact-socials a {
+    color: var(--text-white);
+    font-size: 1.8rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.contact-socials a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* --- MODAL DE CONTACTO (POP-UP) --- */
+.contact-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 20px;
+}
+
+.contact-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contact-modal-content {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Esconder a barra de scroll feia mas manter o scroll */
+.contact-modal-content::-webkit-scrollbar { width: 8px; }
+.contact-modal-content::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+.close-contact-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-white);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-contact-modal:hover { color: var(--accent); }
+
+.contact-modal-content h2 {
+    font-family: var(--font-rock);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.contact-modal-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+/* Formulário */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+    font-family: var(--font-text);
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: auto;
+    margin-top: 4px;
+    accent-color: var(--accent); /* Cor do checkbox no browser moderno */
+    cursor: pointer;
+}
+
+.form-checkbox label {
+    cursor: pointer;
+}
+
+/* Botão do formulário centrado */
+.contact-form .btn-rock {
+    align-self: center;
+    margin-top: 10px;
+}
+
+/* Responsividade do Formulário */
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .contact-modal-content { padding: 25px; }
+    .contact-modal-content h2 { font-size: 2.2rem; }
+}

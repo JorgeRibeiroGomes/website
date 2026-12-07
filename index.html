@@ -72,7 +72,7 @@
             <li><a href="galeria.html">Galeria de Fotos</a></li>
             <li><a href="videos.html">Vídeos</a></li>
             <li><a href="rider.html">Rider Técnico</a></li>
-            <li><a href="contactos.html">Contactos & Booking</a></li>
+            <li><a href="#contactos-intro">Contactos & Booking</a></li>
         </ul>
 
         <div class="side-menu-footer">
@@ -195,7 +195,7 @@
         </div>
     </section>
 
-        <!-- Secção Introdutória: Contactos -->
+            <!-- Secção Introdutória: Contactos -->
     <section class="intro-section" id="contactos-intro">
         <div class="intro-container">
             <div class="intro-image">
@@ -205,10 +205,48 @@
                 <span class="section-tag">Fala Connosco</span>
                 <h2>Contactos</h2>
                 <p>Para agenciamento de concertos, entrevistas, imprensa ou qualquer outro assunto profissional, entra em contacto com a nossa equipa.</p>
-                <a href="contactos.html" class="btn-link">Ver Contactos <i class="fas fa-arrow-right"></i></a>
+                
+                <!-- Redes Sociais -->
+                <div class="contact-socials">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Bandcamp"><i class="fab fa-bandcamp"></i></a>
+                </div>
+
+                <!-- Botão para abrir o Pop-up -->
+                <button class="btn-rock" id="openContactModal">Contacta-nos</button>
             </div>
         </div>
     </section>
+    
+    <!-- Pop-up (Modal) do Formulário de Contacto -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-content">
+            <button class="close-contact-modal" id="closeContactModal"><i class="fas fa-times"></i></button>
+            <h2>Fale connosco!</h2>
+            <p class="contact-modal-subtitle">Preenche o formulário e entraremos em contacto.</p>
+            
+            <form action="#" method="POST" class="contact-form">
+                <div class="form-row">
+                    <input type="text" name="nome" placeholder="Nome*" required>
+                    <input type="email" name="email" placeholder="Email*" required>
+                </div>
+                <div class="form-row">
+                    <input type="tel" name="contacto" placeholder="Contacto*" required>
+                    <input type="text" name="assunto" placeholder="Assunto">
+                </div>
+                <textarea name="mensagem" placeholder="Mensagem" rows="5"></textarea>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="privacy" name="privacy" required>
+                    <label for="privacy">Li e aceito a <strong>Política de Privacidade e Consentimento para tratamento de dados</strong></label>
+                </div>
+                
+                <button type="submit" class="btn-rock">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
     
     <!-- Footer -->
     <footer id="contactos">

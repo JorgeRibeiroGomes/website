@@ -346,4 +346,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+        // --- LÓGICA DO MODAL DE CONTACTO ---
+    const openContactModalBtn = document.getElementById('openContactModal');
+    const contactModal = document.getElementById('contactModal');
+    const closeContactModalBtn = document.getElementById('closeContactModal');
+
+    if (openContactModalBtn && contactModal && closeContactModalBtn) {
+        // Abrir
+        openContactModalBtn.addEventListener('click', () => {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Impede o scroll de fundo
+        });
+
+        // Fechar no botão X
+        closeContactModalBtn.addEventListener('click', () => {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Fechar ao clicar fora (no fundo escuro)
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Fechar com a tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    }
 });

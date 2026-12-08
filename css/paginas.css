@@ -492,3 +492,112 @@
     .rider-block { padding: 25px; }
     .rider-block h2 { font-size: 2rem; }
 }
+
+/* =========================================
+   PÁGINA DO RIDER TÉCNICO
+   ========================================= */
+.rider-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.rider-block {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rider-block h2 {
+    font-family: var(--font-rock);
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.rider-block p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+/* Lista de Notas */
+.rider-list {
+    list-style: none;
+    padding: 0;
+}
+
+.rider-list li {
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.rider-list li::before {
+    content: "•";
+    color: var(--accent);
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.rider-list strong {
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+/* Tabela do Rider */
+.table-responsive {
+    overflow-x: auto; /* Permite scroll horizontal em ecrãs pequenos */
+    margin-top: 20px;
+}
+
+.rider-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    text-align: left;
+    min-width: 600px; /* Garante que a tabela não fica esmagada */
+}
+
+.rider-table th, 
+.rider-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-gray);
+}
+
+.rider-table th {
+    background-color: rgba(0, 0, 0, 0.3);
+    font-family: var(--font-rock);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: var(--text-white);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--accent);
+}
+
+.rider-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-white);
+}
+
+.rider-table .text-center { text-align: center; }
+.rider-table .text-accent { color: var(--accent); font-weight: 600; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .rider-block { padding: 25px; }
+    .rider-block h2 { font-size: 2rem; }
+}

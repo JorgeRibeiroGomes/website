@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <!-- 1. Codificação e Viewport (Sempre no topo) -->
+    <!-- 1. Codificação e Viewport -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -83,7 +83,7 @@
             <li><a href="index.html#contactos-intro">Contactos & Booking</a></li>
         </ul>
         <div class="side-menu-footer">
-            <p>booking@astoneinyourshoe.com</p>
+            <p>booking@astoneinyourshoe.pt</p>
             <div class="side-socials">
                 <a href="#"><i class="fab fa-spotify"></i></a>
                 <a href="#"><i class="fab fa-youtube"></i></a>
@@ -92,14 +92,14 @@
         </div>
     </aside>
 
-            <!-- CONTEÚDO DA PÁGINA -->
+                <!-- CONTEÚDO DA PÁGINA -->
     <main class="page-content">
         <header class="page-header">
             <div class="container">
                 <h1>Rider Técnico</h1>
                 <p class="header-subtitle">Informação Profissional</p>
                 <p class="header-text">Toda a informação técnica necessária para promotores e produtores de eventos. Para uma melhor organização, descarrega a versão em PDF.</p>
-                <a href="docs/rider-tecnico-2026.pdf" download class="btn-rock" style="margin-top: 20px;">
+                <a href="docs/rider-tecnico-a-stone-in-your-shoe.pdf" download class="btn-rock" style="margin-top: 20px;">
                     <i class="fas fa-download"></i> Descarregar Rider em PDF
                 </a>
             </div>
@@ -108,58 +108,71 @@
         <section class="content-section">
             <div class="container rider-container">
                 
-                <!-- 1. Stage Plot -->
+                <!-- 1. Som (Tabela de Inputs) -->
                 <div class="rider-block">
-                    <h2>Stage Plot</h2>
-                    <p>O nosso palco é composto por 5 elementos. A disposição padrão é a seguinte:</p>
-                    <div class="rider-image-placeholder">
-                        <p><i class="fas fa-image"></i> [Substituir pela imagem do Stage Plot]</p>
-                        <img src="img/stage-plot-exemplo.jpg" alt="Stage Plot A Stone in Your Shoe" style="display: none;"> 
-                        <!-- Quando tiveres a imagem, apaga a <p> acima e o 'display: none' da <img> -->
+                    <h2>Som (Lista de Canais)</h2>
+                    <p>Configuração de palco e ligações para a mesa de som:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="rider-table">
+                            <thead>
+                                <tr>
+                                    <th>Input</th>
+                                    <th>Instrumento</th>
+                                    <th>Mic / DI / XLR</th>
+                                    <th>Monitor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Kick In</td><td>Shure Beta 91</td><td rowspan="10" class="text-center text-accent">MIX 1<br>Monitor</td></tr>
+                                <tr><td>2</td><td>Kick Out</td><td>Shure Beta 52</td></tr>
+                                <tr><td>3</td><td>Snare Top</td><td>SM 57</td></tr>
+                                <tr><td>4</td><td>Snare Bot</td><td>SM 57</td></tr>
+                                <tr><td>5</td><td>Tom 1</td><td>SM 57</td></tr>
+                                <tr><td>6</td><td>Tom 2</td><td>SM 57</td></tr>
+                                <tr><td>7</td><td>Tom 3</td><td>SM 57</td></tr>
+                                <tr><td>8</td><td>HH</td><td>SM 81</td></tr>
+                                <tr><td>9</td><td>OH L</td><td>SM 81</td></tr>
+                                <tr><td>10</td><td>OH R</td><td>SM 81</td></tr>
+                                <tr><td>11</td><td>Bass Amp</td><td>Direct Out ou Mic</td><td class="text-center text-accent">MIX 2 Monitor</td></tr>
+                                <tr><td>12</td><td>GTR 1 Bernardo Amp</td><td>SM 57</td><td class="text-center text-accent">MIX 3 Monitor</td></tr>
+                                <tr><td>13</td><td>GTR 2 Julio Amp</td><td>SM 57</td><td class="text-center text-accent">MIX 4 Monitor</td></tr>
+                                <tr><td>14</td><td>VOX DRUM</td><td>SM 58</td><td></td></tr>
+                                <tr><td>15</td><td>VOX BASS</td><td>SM 58</td><td></td></tr>
+                                <tr><td>16</td><td rowspan="2">LEAD VOX EMA</td><td rowspan="2">Stereo DI**</td><td rowspan="2" class="text-center text-accent">MIX 5 Monitor</td></tr>
+                                <tr><td>17</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- 2. Backline -->
+                <!-- 2. Backline e Notas -->
                 <div class="rider-block">
-                    <h2>Backline</h2>
+                    <h2>Backline & Notas Técnicas</h2>
                     <ul class="rider-list">
-                        <li><strong>Bateria:</strong> 1 Bateria completa (5 peças) + pratos.</li>
-                        <li><strong>Baixo:</strong> 1 Amplificador de baixo (mínimo 300W).</li>
-                        <li><strong>Guitarra:</strong> 2 Amplificadores de guitarra (mínimo 50W, tipo combo ou cabeça/caixa).</li>
-                        <li><strong>Teclas:</strong> 1 Teclado (se aplicável).</li>
+                        <li><strong>Microfones e Mesa (Vocalista):</strong> A vocalista principal leva os seus próprios microfones. Solicitamos uma mesa para colocar os equipamentos e um tripé duplo (ou dois tripés) para os microfones.</li>
+                        <li><strong>Pedais e Energia (Guitarras/Baixo):</strong> O baixista e os guitarristas levam os seus próprios pedais de efeitos e instrumentos. Será necessário providenciar tomadas de 220V no palco.</li>
+                        <li><strong>Flexibilidade:</strong> O rider poderá sofrer alterações para se adaptar às necessidades específicas e limitações do local do concerto.</li>
                     </ul>
                 </div>
 
-                <!-- 3. Som (PA e Monitores) -->
-                <div class="rider-block">
-                    <h2>Som</h2>
-                    <p>O sistema de PA deve ser adequado à sala. É necessário:</p>
-                    <ul class="rider-list">
-                        <li>Mesa de mistura com mínimo de 16 canais.</li>
-                        <li>4 monitores de palco (2 frontais, 2 laterais).</li>
-                        <li>Microfones: 1 vocal principal, 4 microfones para coros/instrumentos, 3 microfones para bateria (bombo, caixa, overhead).</li>
-                        <li>DI Boxes para baixo e teclas.</li>
-                    </ul>
-                </div>
-
-                <!-- 4. Luz -->
+                <!-- 3. Luz (Placeholder para o futuro) -->
                 <div class="rider-block">
                     <h2>Luz</h2>
-                    <p>Para garantir a atmosfera da nossa performance, solicitamos:</p>
+                    <p><em>A informação de iluminação será adicionada em breve.</em></p>
                     <ul class="rider-list">
-                        <li>Iluminação frontal (frente de palco) em tons de branco e vermelho.</li>
-                        <li>Luzes laterais e traseiras para criar profundidade.</li>
-                        <li>Máquina de fumo (opcional, mas recomendado).</li>
+                        <li>Requisitos de luz frontal e contraluz (a definir).</li>
+                        <li>Máquina de fumo (opcional).</li>
                     </ul>
                 </div>
 
-                <!-- 5. Contactos Técnicos -->
+                <!-- 4. Contactos Técnicos (Placeholder) -->
                 <div class="rider-block">
                     <h2>Contactos Técnicos</h2>
-                    <p>Para qualquer dúvida ou esclarecimento, contacta a nossa equipa:</p>
+                    <p>Para qualquer dúvida ou esclarecimento técnico, contacta a nossa equipa:</p>
                     <ul class="rider-list">
-                        <li><strong>Produção / Booking:</strong> <a href="mailto:booking@astoneinyourshoe.com">booking@astoneinyourshoe.com</a></li>
-                        <li><strong>Contacto Técnico (Palco):</strong> [Nome e Telemóvel]</li>
+                        <li><strong>Produção / Booking:</strong> <a href="mailto:booking@astoneinyourshoe.pt">booking@astoneinyourshoe.pt</a></li>
+                        <li><strong>Contacto Técnico (Palco):</strong> [Nome e Telemóvel a definir]</li>
                     </ul>
                 </div>
 
@@ -193,7 +206,7 @@
             <div class="footer-col">
                 <h4>Contactos</h4>
                 <p class="footer-contact-item">
-                    <i class="fas fa-envelope"></i> <a href="mailto:booking@astoneinyourshoe.com">booking@astoneinyourshoe.com</a>
+                    <i class="fas fa-envelope"></i> <a href="mailto:booking@astoneinyourshoe.pt">booking@astoneinyourshoe.pt</a>
                 </p>
                 <p class="footer-contact-item">
                     <i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal

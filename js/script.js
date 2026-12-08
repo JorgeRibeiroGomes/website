@@ -346,23 +346,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-        // --- LÓGICA DO MODAL DE CONTACTO ---
     const openContactModalBtn = document.getElementById('openContactModal');
+    const openContactModalHeroBtn = document.getElementById('openContactModalHero'); // NOVO
     const contactModal = document.getElementById('contactModal');
     const closeContactModalBtn = document.getElementById('closeContactModal');
 
-    if (openContactModalBtn && contactModal && closeContactModalBtn) {
-        // Abrir
-        openContactModalBtn.addEventListener('click', () => {
+    if (contactModal) {
+        // Função para abrir o modal
+        const openModal = (e) => {
+            if(e) e.preventDefault(); // Impede o comportamento padrão do link (#)
             contactModal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Impede o scroll de fundo
-        });
+            document.body.style.overflow = 'hidden';
+        };
+
+        // Adiciona o evento ao botão da secção de contactos
+        if (openContactModalBtn) {
+            openContactModalBtn.addEventListener('click', openModal);
+        }
+        
+        // Adiciona o evento ao botão do Hero
+        if (openContactModalHeroBtn) {
+            openContactModalHeroBtn.addEventListener('click', openModal);
+        }
 
         // Fechar no botão X
-        closeContactModalBtn.addEventListener('click', () => {
-            contactModal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
+        if (closeContactModalBtn) {
+            closeContactModalBtn.addEventListener('click', () => {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        }
 
         // Fechar ao clicar fora (no fundo escuro)
         contactModal.addEventListener('click', (e) => {

@@ -380,4 +380,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+        // --- BOTÃO VOLTAR AO TOPO ---
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    if (backToTopBtn) {
+        // Mostrar/Esconder o botão com base no scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Aparece após 300px de scroll
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Ação de clicar no botão
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Animação suave
+            });
+        });
+    }
 });

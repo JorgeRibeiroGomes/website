@@ -601,3 +601,117 @@
     .rider-block { padding: 25px; }
     .rider-block h2 { font-size: 2rem; }
 }
+
+/* =========================================
+   PÁGINA DE BIOGRAFIA
+   ========================================= */
+.bio-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Introdução Geral */
+.bio-intro {
+    text-align: center;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-gray);
+    margin-bottom: 80px;
+    padding: 0 20px;
+}
+
+/* Secções dos Membros */
+.band-members {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.member-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Inverte a ordem das colunas para o layout alternado */
+.member-row.reverse .member-text { order: 2; }
+.member-row.reverse .member-media { order: 1; }
+
+.member-text h2 {
+    font-family: var(--font-rock);
+    font-size: 3rem;
+    letter-spacing: 2px;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+
+.member-role {
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.member-text p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Mídia (Imagem e Vídeo) */
+.member-media {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.member-img {
+    width: 100%;
+    aspect-ratio: 4/3; /* Podes mudar para 1/1 se as fotos forem quadradas */
+    object-fit: cover;
+    border-radius: 4px;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.member-row:hover .member-img {
+    filter: grayscale(0%);
+}
+
+/* Vídeo Responsivo (Mantém a proporção 16:9) */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #000;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .member-row {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    /* Remove a inversão em ecrãs pequenos para manter a leitura natural */
+    .member-row.reverse .member-text { order: 1; }
+    .member-row.reverse .member-media { order: 2; }
+    
+    .member-text h2 { font-size: 2.5rem; }
+}

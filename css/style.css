@@ -774,3 +774,52 @@ footer {
     .contact-modal-content { padding: 25px; }
     .contact-modal-content h2 { font-size: 2.2rem; }
 }
+
+/* --- BOTÃO VOLTAR AO TOPO --- */
+#backToTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--accent); /* Vermelho sangue */
+    color: var(--text-white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 1000;
+    opacity: 0; /* Escondido por defeito */
+    visibility: hidden;
+    transform: translateY(20px); /* Efeito de deslize */
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+}
+
+/* Classe que é adicionada pelo JS quando o utilizador faz scroll */
+#backToTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTopBtn:hover {
+    background-color: var(--text-white);
+    color: var(--accent);
+    transform: translateY(-3px); /* Sobe ligeiramente ao passar o rato */
+    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.5);
+}
+
+/* Esconder o botão no telemóvel se achares que ocupa muito espaço (opcional) */
+@media (max-width: 768px) {
+    #backToTopBtn {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}

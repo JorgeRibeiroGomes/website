@@ -46,10 +46,11 @@ document.addEventListener('DOMContentLoaded', () => {
         marqueeText.addEventListener('transitionend', () => setTimeout(animateMarquee, 1000));
     }
 
-    // --- GLITCH NA NAVBAR ---
-    (function() {
-        const host = document.getElementById('glitchNavbar');
+    // --- GLITCH (Função Reutilizável) ---
+    function initGlitch(hostId) {
+        const host = document.getElementById(hostId);
         if (!host) return;
+        
         const TEXT = host.dataset.text, COLOR = host.dataset.color, FONT = host.dataset.font, WEIGHT = host.dataset.weight;
         const canvas = document.createElement('canvas');
         host.appendChild(canvas);
@@ -61,6 +62,9 @@ document.addEventListener('DOMContentLoaded', () => {
         function layout() {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             const r = host.getBoundingClientRect();
+            // Se a largura for 0 (escondido no mobile), não faz nada
+            if (r.width === 0) return; 
+            
             W = canvas.width = src.width = Math.round(r.width * dpr);
             H = canvas.height = src.height = Math.round(r.height * dpr);
             let size = H * 0.6;
@@ -86,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
             burst = { t0: now, dur: rnd(400, 800), dir: Math.random() < 0.5 ? 1 : -1, width: rnd(0.2, 0.4), from: rnd(-0.1, 0.3), to: rnd(0.7, 1.1) };
         }
         function draw(p) {
+            if (!box || W === 0) return; // Segurança
             ctx.clearRect(0, 0, W, H);
             if (!burst) { ctx.drawImage(src, 0, 0); return; }
             const env = Math.sin(Math.PI * p);
@@ -139,9 +144,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             requestAnimationFrame(frame);
         }
+        
+        // Garante que a fonte está carregada antes de desenhar
         (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(frame); });
         window.addEventListener('resize', layout);
-    })();
+    }
+
+    // Inicia os dois glitches
+    initGlitch('glitchNavbar');
+    initGlitch('glitchHero');
+
 
     // =========================================
     // DADOS DOS VÍDEOS (LISTA FINAL COM IDs)
@@ -288,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-        // --- LÓGICA DA GALERIA (LIGHTBOX) ---
+    // --- LÓGICA DA GALERIA (LIGHTBOX) ---
     const galleryItems = document.querySelectorAll('.gallery-item');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -300,30 +312,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const imageSources = Array.from(galleryItems).map(img => img.src);
 
     if (galleryItems.length > 0 && lightbox) {
-        // Abrir Lightbox
         galleryItems.forEach((item, index) => {
             item.addEventListener('click', () => {
                 currentImageIndex = index;
                 lightboxImg.src = imageSources[currentImageIndex];
                 lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Bloquear scroll do fundo
+                document.body.style.overflow = 'hidden';
             });
         });
 
-        // Fechar Lightbox
         const closeLightbox = () => {
             lightbox.classList.remove('active');
             document.body.style.overflow = 'auto';
         };
 
         lightboxClose.addEventListener('click', closeLightbox);
-        
-        // Fechar ao clicar fora da imagem
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
 
-        // Navegação Próxima/Anterior
         const showNextImage = () => {
             currentImageIndex = (currentImageIndex + 1) % imageSources.length;
             lightboxImg.src = imageSources[currentImageIndex];
@@ -337,7 +344,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxNext.addEventListener('click', showNextImage);
         lightboxPrev.addEventListener('click', showPrevImage);
 
-        // Navegação por teclado (Setas esquerda/direita e ESC)
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('active')) return;
             if (e.key === 'ArrowRight') showNextImage();
@@ -346,30 +352,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- LÓGICA DO MODAL DE CONTACTO ---
     const openContactModalBtn = document.getElementById('openContactModal');
-    const openContactModalHeroBtn = document.getElementById('openContactModalHero'); // NOVO
+    const openContactModalHeroBtn = document.getElementById('openContactModalHero');
     const contactModal = document.getElementById('contactModal');
     const closeContactModalBtn = document.getElementById('closeContactModal');
 
     if (contactModal) {
-        // Função para abrir o modal
         const openModal = (e) => {
-            if(e) e.preventDefault(); // Impede o comportamento padrão do link (#)
+            if(e) e.preventDefault();
             contactModal.classList.add('active');
             document.body.style.overflow = 'hidden';
         };
 
-        // Adiciona o evento ao botão da secção de contactos
-        if (openContactModalBtn) {
-            openContactModalBtn.addEventListener('click', openModal);
-        }
+        if (openContactModalBtn) openContactModalBtn.addEventListener('click', openModal);
+        if (openContactModalHeroBtn) openContactModalHeroBtn.addEventListener('click', openModal);
         
-        // Adiciona o evento ao botão do Hero
-        if (openContactModalHeroBtn) {
-            openContactModalHeroBtn.addEventListener('click', openModal);
-        }
-
-        // Fechar no botão X
         if (closeContactModalBtn) {
             closeContactModalBtn.addEventListener('click', () => {
                 contactModal.classList.remove('active');
@@ -377,7 +375,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Fechar ao clicar fora (no fundo escuro)
         contactModal.addEventListener('click', (e) => {
             if (e.target === contactModal) {
                 contactModal.classList.remove('active');
@@ -385,7 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Fechar com a tecla ESC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && contactModal.classList.contains('active')) {
                 contactModal.classList.remove('active');
@@ -394,25 +390,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-        // --- BOTÃO VOLTAR AO TOPO ---
+    // --- BOTÃO VOLTAR AO TOPO ---
     const backToTopBtn = document.getElementById('backToTopBtn');
-
     if (backToTopBtn) {
-        // Mostrar/Esconder o botão com base no scroll
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) { // Aparece após 300px de scroll
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
+            if (window.scrollY > 300) backToTopBtn.classList.add('show');
+            else backToTopBtn.classList.remove('show');
         });
-
-        // Ação de clicar no botão
         backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth' // Animação suave
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 });

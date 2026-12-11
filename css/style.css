@@ -54,7 +54,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Título na Navbar com Glitch (Canvas) */
 .glitch-navbar {
-    width: 250px; /* Largura fixa para o texto caber */
+    width: 360px; /* Largura fixa para o texto caber */
     height: 40px; /* Altura alinhada com o logótipo */
 }
 
@@ -822,4 +822,41 @@ footer {
         height: 40px;
         font-size: 1rem;
     }
+}
+
+/* --- ESTILOS DO HERO (NOME DA BANDA + GLITCH) --- */
+.hero-band-name {
+    margin-bottom: 30px; /* Distância para o H1 */
+    display: flex;
+    justify-content: center;
+}
+
+/* Forçar a fonte Audiowide no canvas do glitch do Hero */
+.hero-band-name .glitch-hero canvas {
+    font-family: 'Audiowide', sans-serif !important;
+}
+
+/* Ajuste do tamanho do glitch (canvas) no Hero */
+.glitch-hero {
+    width: 100%;
+    max-width: 700px; /* Mais largo para o texto caber bem */
+    height: 80px; /* Mais alto para o texto ser maior */
+    margin: 0 auto;
+}
+
+/* Ajuste do H1 principal */
+.hero h1 {
+    font-family: var(--font-rock);
+    font-size: 5rem; /* Reduzi para dar destaque ao nome da banda */
+    letter-spacing: 6px;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(230, 57, 70, 0.5);
+}
+
+/* Responsividade para o Hero */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 3rem; letter-spacing: 3px; }
+    .glitch-hero { max-width: 320px; height: 45px; }
+    .hero-band-name { margin-bottom: 20px; }
 }

@@ -175,14 +175,15 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         albums: [
             { id: "jqvZEFupyC4", title: "A STONE IN YOUR SHOE" },
-            { id: null, title: "ALONE E.P." },
+            { id: "nc2yEPPsO_w&t", title: "ALONE E.P." },
             { id: "NfHk-GB5PWI", title: "BEHIND THE SCENES E.P." },
             { id: null, title: "NOVO ALBUM" }
         ],
         bastidores: [
             { id: "sGZAlYGpENI", title: "MAKING OF 2.0" },
             { id: "qo3sTqdCLLg", title: "HIGHER MAN LIVE" },
-            { id: "uZjWbROoJbo", title: "CAMINHAR COM O DIABO feat O HOMEM DA CARABINA" }
+            { id: "uZjWbROoJbo", title: "CAMINHAR COM O DIABO feat O HOMEM DA CARABINA" },
+            { id: "oO9ny4OJ0yY", title: "PENDULUM feat O HOMEM DA CARABINA" }
         ],
         live: [
             { id: "1c76bM-CwtI", title: "CINE-TEATRO C.B. 2021" },

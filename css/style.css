@@ -859,7 +859,7 @@ footer {
 /* Parte 1: "NOVO ÁLBUM" (Bebas Neue, Cinzento) */
 .hero h1 .album-prefix {
     font-family: var(--font-rock);
-    font-size: 4rem; /* Reduzi de 5rem para 3.5rem */
+    font-size: 5rem; /* Reduzi de 5rem para 3.5rem */
     letter-spacing: 4px;
     color: var(--text-gray); 
 }
@@ -867,7 +867,7 @@ footer {
 /* Parte 2: "4.6.2.8" (Audiowide, Branco) */
 .hero h1 .album-title {
     font-family: 'Audiowide', sans-serif;
-    font-size: 3.5rem; /* Reduzi de 6rem para 4rem */
+    font-size: 4.5rem; /* Reduzi de 6rem para 4rem */
     letter-spacing: 2px;
     color: var(--text-white);
 }

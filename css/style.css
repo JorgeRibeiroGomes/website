@@ -846,17 +846,28 @@ footer {
 
 /* Ajuste do H1 principal */
 .hero h1 {
-    font-family: var(--font-rock);
-    font-size: 5rem; /* Reduzi para dar destaque ao nome da banda */
-    letter-spacing: 6px;
     line-height: 1;
     margin-bottom: 20px;
     text-shadow: 0 0 30px rgba(230, 57, 70, 0.5);
+    display: flex; /* Coloca as duas partes lado a lado */
+    justify-content: center; /* Centra no ecrã */
+    align-items: baseline; /* Alinha as bases das letras */
+    gap: 15px; /* Espaço entre "NOVO ÁLBUM" e "4.6.2.8" */
+    flex-wrap: wrap; /* Permite que quebre linha em ecrãs pequenos */
 }
 
-/* Responsividade para o Hero */
-@media (max-width: 768px) {
-    .hero h1 { font-size: 3rem; letter-spacing: 3px; }
-    .glitch-hero { max-width: 320px; height: 45px; }
-    .hero-band-name { margin-bottom: 20px; }
+/* Parte 1: "NOVO ÁLBUM" (Bebas Neue, Cinzento) */
+.hero h1 .album-prefix {
+    font-family: var(--font-rock);
+    font-size: 4rem; /* Reduzi de 5rem para 3.5rem */
+    letter-spacing: 4px;
+    color: var(--text-gray); 
+}
+
+/* Parte 2: "4.6.2.8" (Audiowide, Branco) */
+.hero h1 .album-title {
+    font-family: 'Audiowide', sans-serif;
+    font-size: 3.5rem; /* Reduzi de 6rem para 4rem */
+    letter-spacing: 2px;
+    color: var(--text-white);
 }
